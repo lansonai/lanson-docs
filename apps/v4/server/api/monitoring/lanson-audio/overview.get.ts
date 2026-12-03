@@ -246,29 +246,26 @@ async function buildKeyIssuanceLane(
   const recentErrors = num(row?.errors)
   const recentSuccess = Math.max(0, recentRequests - recentErrors)
 
-  let status: LansonAudioLaneStatus = 'healthy'
-  if (!apiProbe.ok || !consoleProbe.ok) {
-    status = !apiProbe.ok && !consoleProbe.ok ? 'down' : 'degraded'
-  }
-  else if (recentErrors > 0) {
-    status = recentSuccess <= 0 ? 'down' : 'degraded'
-  }
+  const probeSuccess = (apiProbe.ok ? 1 : 0) + (consoleProbe.ok ? 1 : 0)
+  const probeErrors = 2 - probeSuccess
+  const effectiveCount = recentRequests > 0 ? recentRequests : 2
+  const effectiveSuccess = recentRequests > 0 ? recentSuccess : probeSuccess
+  const effectiveErrors = recentRequests > 0 ? recentErrors : probeErrors
 
   return buildLane({
     id: 'key-issuance',
     name: 'Developer Console & Key Issuance',
-    status,
-    count: recentRequests > 0 ? recentRequests : 2,
-    success: recentRequests > 0 ? recentSuccess : (apiProbe.ok ? 1 : 0) + (consoleProbe.ok ? 1 : 0),
-    errors: recentRequests > 0 ? recentErrors : (apiProbe.ok ? 0 : 1) + (consoleProbe.ok ? 0 : 1),
-    serverErrors: recentErrors,
+    count: effectiveCount,
+    success: effectiveSuccess,
+    errors: effectiveErrors,
+    serverErrors: effectiveErrors,
     p95Ms: Math.max(apiProbe.ms, consoleProbe.ms),
     latestSuccessAt: normalizeAxiomTimestamp(row?.latest_success_at) ?? (apiProbe.ok && consoleProbe.ok ? new Date().toISOString() : null),
     recent: {
-      count: recentRequests,
-      success: recentSuccess,
-      errors: recentErrors,
-      serverErrors: recentErrors,
+      count: effectiveCount,
+      success: effectiveSuccess,
+      errors: effectiveErrors,
+      serverErrors: effectiveErrors,
     },
     meta: ['https://developer.lansonai.com', 'https://api.lansonai.com/api/me/audio-keys'],
   })
