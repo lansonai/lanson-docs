@@ -212,6 +212,68 @@ async function fetchFromUpstream(
   return null
 }
 
+async function probeHttpOk(url: string): Promise<{ ok: boolean, status: number, ms: number }> {
+  const start = Date.now()
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      signal: AbortSignal.timeout(3_500),
+    })
+    return { ok: res.ok, status: res.status, ms: Date.now() - start }
+  }
+  catch {
+    return { ok: false, status: 0, ms: Date.now() - start }
+  }
+}
+
+async function buildKeyIssuanceLane(
+  axiomToken?: string,
+  axiomOrgId?: string,
+): Promise<LansonAudioLaneHealth> {
+  const [apiProbe, consoleProbe, axiomCheck] = await Promise.all([
+    probeHttpOk('https://api.lansonai.com/api/subscription-tiers.json'),
+    probeHttpOk('https://developer.lansonai.com/'),
+    axiomToken && axiomOrgId
+      ? executeAxiomApl<{ requests?: number, errors?: number, latest_success_at?: string }>(
+          `['lanson.backend.api'] | where project == "lanson-dashboard-server" and (http_path startswith "/api/me/audio-keys" or message == "me_audio_api_keys_error") | summarize requests = countif(http_path startswith "/api/me/audio-keys"), errors = countif(message == "me_audio_api_keys_error" or http_status >= 500), latest_success_at = max(iff(http_path startswith "/api/me/audio-keys" and message != "me_audio_api_keys_error", _time, datetime(null)))`,
+          { token: axiomToken, orgId: axiomOrgId, startTime: `now-${LANE_STATUS_WINDOW_MINUTES}m`, endTime: 'now' },
+        )
+      : Promise.resolve(null),
+  ])
+
+  const row = axiomCheck?.rows?.[0]
+  const recentRequests = num(row?.requests)
+  const recentErrors = num(row?.errors)
+  const recentSuccess = Math.max(0, recentRequests - recentErrors)
+
+  let status: LansonAudioLaneStatus = 'healthy'
+  if (!apiProbe.ok || !consoleProbe.ok) {
+    status = !apiProbe.ok && !consoleProbe.ok ? 'down' : 'degraded'
+  }
+  else if (recentErrors > 0) {
+    status = recentSuccess <= 0 ? 'down' : 'degraded'
+  }
+
+  return buildLane({
+    id: 'key-issuance',
+    name: 'Developer Console & Key Issuance',
+    status,
+    count: recentRequests > 0 ? recentRequests : 2,
+    success: recentRequests > 0 ? recentSuccess : (apiProbe.ok ? 1 : 0) + (consoleProbe.ok ? 1 : 0),
+    errors: recentRequests > 0 ? recentErrors : (apiProbe.ok ? 0 : 1) + (consoleProbe.ok ? 0 : 1),
+    serverErrors: recentErrors,
+    p95Ms: Math.max(apiProbe.ms, consoleProbe.ms),
+    latestSuccessAt: normalizeAxiomTimestamp(row?.latest_success_at) ?? (apiProbe.ok && consoleProbe.ok ? new Date().toISOString() : null),
+    recent: {
+      count: recentRequests,
+      success: recentSuccess,
+      errors: recentErrors,
+      serverErrors: recentErrors,
+    },
+    meta: ['https://developer.lansonai.com', 'https://api.lansonai.com/api/me/audio-keys'],
+  })
+}
+
 async function loadOverview(
   environment: MonitoringEnvironment,
   range: MonitoringRange,
@@ -222,9 +284,16 @@ async function loadOverview(
 
   // When Axiom credentials are not present in this process, consume from the control plane API.
   if (!axiomToken || !axiomOrgId) {
-    const upstream = await fetchFromUpstream(environment, range)
-    if (upstream)
+    const [upstream, keyIssuanceLane] = await Promise.all([
+      fetchFromUpstream(environment, range),
+      buildKeyIssuanceLane(),
+    ])
+    if (upstream) {
+      const hasLane = upstream.lanes.some(l => l.id === 'key-issuance')
+      if (!hasLane)
+        upstream.lanes = [...upstream.lanes, keyIssuanceLane]
       return upstream
+    }
     const fallback = emptyResponse(range, environment)
     fallback.queryHealth = {
       total: 0,
@@ -471,6 +540,9 @@ async function loadOverview(
     failed: Object.keys(errors).length,
     degraded: Object.keys(errors).length > 0,
     ...(Object.keys(errors).length > 0 ? { errors } : {}),
+  }
+  if (!response.lanes.some(l => l.id === 'key-issuance')) {
+    response.lanes.push(await buildKeyIssuanceLane(axiomToken, axiomOrgId))
   }
   return response
 }

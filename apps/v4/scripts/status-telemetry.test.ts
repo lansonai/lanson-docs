@@ -57,6 +57,7 @@ function makeResponse(overrides: Partial<LansonAudioMonitoringResponse> = {}): L
       { id: 'offline', name: 'Batch Jobs', status: 'healthy', count: 0, success: 0, errors: 0, p95Ms: null, latestSuccessAt: null, recent: { count: 0, success: 0, errors: 0 }, meta: ['探活正常'] },
       { id: 'language-detection', name: 'Language Detection', status: 'healthy', count: 67, success: 67, errors: 0, p95Ms: 474, latestSuccessAt: recentTs, recent: { count: 0, success: 0, errors: 0 }, meta: ['探活正常'] },
       { id: 'classification', name: 'Audio Classification', status: 'healthy', count: 445, success: 445, errors: 0, p95Ms: 234, latestSuccessAt: recentTs, recent: { count: 0, success: 0, errors: 0 }, meta: ['探活正常'] },
+      { id: 'key-issuance', name: 'Developer Console & Key Issuance', status: 'healthy', count: 10, success: 10, errors: 0, p95Ms: 120, latestSuccessAt: recentTs, recent: { count: 10, success: 10, errors: 0 }, meta: [] },
     ],
     upstreamWorkers: [],
     incidents: [],
@@ -81,8 +82,8 @@ describe('status telemetry consumer', () => {
     })
 
     const { coreServices, additionalServices } = buildEvaluatedServices(recovered, false)
-    expect(coreServices.map(s => s.id)).toEqual(['realtime-streaming', 'batch-processing', 'api-gateway'])
-    expect(coreServices.map(s => s.status)).toEqual(['operational', 'operational', 'operational'])
+    expect(coreServices.map(s => s.id)).toEqual(['realtime-streaming', 'batch-processing', 'api-gateway', 'developer-console-keys'])
+    expect(coreServices.map(s => s.status)).toEqual(['operational', 'operational', 'operational', 'operational'])
     expect(additionalServices.map(s => s.status)).toEqual(['operational', 'operational'])
     expect(evaluateOverallStatus(recovered, coreServices, additionalServices)).toBe('operational')
   })

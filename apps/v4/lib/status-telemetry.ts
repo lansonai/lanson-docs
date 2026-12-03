@@ -219,6 +219,7 @@ export function buildEvaluatedServices(
   const realtimeLane = lanes.get('realtime-ws')
   const segmentLane = lanes.get('segment')
   const offlineLane = lanes.get('offline')
+  const keyIssuanceLane = lanes.get('key-issuance')
   const languageLane = lanes.get('language-detection')
   const classificationLane = lanes.get('classification')
 
@@ -364,6 +365,26 @@ export function buildEvaluatedServices(
       status: gateway.status,
       signalSource: gateway.signalSource,
       highlights: gatewayHighlights,
+    },
+    {
+      id: 'developer-console-keys',
+      tier: 'core',
+      name: { en: 'Developer Console & Key Issuance', zh: 'Developer Console & Key Issuance' },
+      brandTag: 'developer.lansonai.com',
+      endpoint: 'https://api.lansonai.com/api/me/audio-keys',
+      description: {
+        en: 'Developer Console login, API key issuance, and credit balance ledger',
+        zh: '开发者控制台登录、API Key 签发与额度账本服务',
+      },
+      status: loading
+        ? 'checking'
+        : !data || !keyIssuanceLane
+            ? 'unknown'
+            : mapLaneToPublicStatus(keyIssuanceLane.status),
+      signalSource: resolveSignalSource([keyIssuanceLane]),
+      highlights: keyIssuanceLane?.p95Ms !== null && keyIssuanceLane?.p95Ms !== undefined
+        ? [{ en: `Probe P95: ${Math.round(keyIssuanceLane.p95Ms)} ms`, zh: `探测延迟 P95: ${Math.round(keyIssuanceLane.p95Ms)} ms` }]
+        : [],
     },
   ]
 
