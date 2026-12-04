@@ -1,11 +1,11 @@
 {
-  "name": "lanson-docs-center",
+  "name": "lanson-docs",
   "type": "module",
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.25.0",
   "license": "MIT",
-  "repository": "lansonai/lanson-docs-center",
+  "repository": "lansonai/lanson-docs",
   "workspaces": [
     "packages/*"
   ],
@@ -14,10 +14,10 @@
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
-    "dev": "pnpm --filter lanson-docs-center dev",
-    "build": "pnpm --filter lanson-docs-center build",
-    "deploy": "pnpm --filter lanson-docs-center run deploy",
-    "preview": "pnpm --filter lanson-docs-center preview",
+    "dev": "pnpm --filter lanson-docs dev",
+    "build": "pnpm --filter lanson-docs build",
+    "deploy": "pnpm --filter lanson-docs run deploy",
+    "preview": "pnpm --filter lanson-docs preview",
     "prepare": "pnpm simple-git-hooks && pnpm --filter shadcn-vue build",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -30,7 +30,7 @@
     "bumpp": "bumpp package.json packages/*/package.json apps/*/package.json",
     "pub:beta": "cd packages/cli && pnpm pub:beta",
     "pub:release": "cd packages/cli && pnpm pub:release",
-    "test": "pnpm --filter shadcn-vue test && pnpm --filter lanson-docs-center test",
+    "test": "pnpm --filter shadcn-vue test && pnpm --filter lanson-docs test",
     "taze": "taze --ignore-paths \"deprecated/**\" -frI"
   },
   "devDependencies": {
