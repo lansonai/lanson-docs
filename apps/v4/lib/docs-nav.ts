@@ -72,8 +72,8 @@ export const DOCS_NAV: DocsNavGroup[] = [
   {
     label: 'Build with Lanson',
     children: [
-      { kind: 'item', label: 'Stable vs Partial Text', href: '/docs/concepts/stable-vs-partial-text' },
-      { kind: 'item', label: 'Context-Aware Processing', href: '/docs/concepts/context-aware-processing' },
+      { kind: 'item', label: 'Stable vs Partial Text', href: '/docs/ai-native-transcription/stablestream' },
+      { kind: 'item', label: 'Context-Aware Processing', href: '/docs/ai-native-transcription/context-aware-refinement' },
       { kind: 'item', label: 'Latency', href: '/docs/concepts/latency' },
       { kind: 'item', label: 'Stable Caption UI', href: '/docs/guides/stable-caption-ui' },
       { kind: 'item', label: 'Server-side Streaming', href: '/docs/guides/server-side-streaming' },
