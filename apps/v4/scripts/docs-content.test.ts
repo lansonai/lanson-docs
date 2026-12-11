@@ -35,6 +35,13 @@ describe('documentation structure', () => {
     ])
   })
 
+  it('keeps the AI-Native Transcription landing page on the current terminology', () => {
+    const index = readFileSync(resolve(root, 'content/docs/0.ai-native-transcription/1.index.md'), 'utf8')
+    expect(index).toMatch(/^description: .*AI reasoning/m)
+    for (const file of [...markdownFiles(resolve(root, 'content/docs')), resolve(root, 'pages/index.vue'), resolve(root, 'public/llms.txt')])
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(/\bAI-reviewed\b|\bVoice Content Layer\b/i)
+  })
+
   it('keeps no "overview" wording anywhere in docs titles, headings, or AI docs', () => {
     const sources = [...markdownFiles(resolve(root, 'content/docs')), resolve(root, 'public/llms.txt')]
     for (const file of sources) {

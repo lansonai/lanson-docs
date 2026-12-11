@@ -1,6 +1,6 @@
 # Lanson Live API — Documentation for AI assistants
 
-Last updated: 2026-11-08
+Last updated: 2026-12-11
 
 > LansonAI is the Voice Context Layer for Live Speech. Lanson Live API is its
 > developer-facing speech capability. Each entry links to
@@ -28,14 +28,14 @@ Last updated: 2026-11-08
 
 ## AI-Native Transcription
 
-Real-time speech. AI-reviewed. Final text.
+Real-time speech. AI reasoning. Final text.
 
 - Dual-model live loop: Acoustic speech recognition (ASR) is only the first signal. Before any utterance is delivered, a separate reasoning model (LLM) with full conversation context reviews every word in real time.
 - StableStream™ holds speech inside a bounded segment window rather than emitting flickering provisional drafts, giving the reasoning layer time and context to verify each utterance.
 - LiveFinal™ delivers one completed, speaker-faithful transcript event—resolving domain terms and phonetic ambiguities without paraphrasing.
 - Configurable segment buffers (2–4s, 5–10s, 12s+) let developers tune update cadence against intra-segment context.
 
-- [What is AI-native Transcription](/docs/ai-native-transcription): Real-time speech, AI-reviewed, final text. What AI-native transcription is — full-conversation review before delivery.
+- [What is AI-native Transcription](/docs/ai-native-transcription): Real-time speech, AI reasoning, final text. What AI-native transcription is — full-conversation review before delivery.
 - [StableStream™](/docs/ai-native-transcription/stablestream): What StableStream™ is — stable, completed utterances instead of flickering drafts; scenario presets for segment duration.
 - [Context-aware Refinement](/docs/ai-native-transcription/context-aware-refinement): What context-aware refinement is — conversational context improving recognition while preserving speaker intent.
 - [Conversation Context](/docs/ai-native-transcription/conversation-context): What conversation context is — context carried across utterances instead of isolated audio fragments.

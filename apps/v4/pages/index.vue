@@ -26,7 +26,7 @@ useSeoMeta({
 const primarySections = [
   {
     title: 'AI-Native Transcription',
-    description: 'Understand why Lanson Live delivers AI-reviewed, finalized speech instead of flickering draft words.',
+    description: 'Understand how Lanson Live uses AI reasoning to deliver finalized text instead of flickering drafts.',
     href: '/docs/ai-native-transcription',
     icon: IconRocket,
     badge: 'Why Lanson Live',
