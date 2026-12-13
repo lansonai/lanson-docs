@@ -128,7 +128,7 @@ const secondarySections = [
                 <span class="size-2.5 rounded-full bg-foreground/15" />
                 <span class="size-2.5 rounded-full bg-foreground/15" />
                 <span class="size-2.5 rounded-full bg-foreground/15" />
-                <span class="ml-2 font-mono text-[11px] text-muted-foreground">wss://api.lansonai.com/v1/live</span>
+                <span class="ml-2 break-all font-mono text-[11px] text-muted-foreground">wss://audio.lansonai.com/v1/audio/transcriptions/stream</span>
               </div>
               <span class="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
                 StableStream™
@@ -149,8 +149,7 @@ const secondarySections = [
             <div class="space-y-4 p-5 font-mono text-xs leading-relaxed">
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-emerald-600 dark:text-emerald-400">event: transcript.final</span>
-                  <span class="text-muted-foreground">LiveFinal™ · 48ms</span>
+                  <span class="break-all text-emerald-600 dark:text-emerald-400">event: conversation.item.input_audio_transcription.completed</span>
                 </div>
                 <p class="rounded-xl border border-border bg-foreground/[0.03] p-3 font-sans text-[14px] text-foreground">
                   "We need real-time speech context without layout jitter during live enterprise calls."
@@ -159,7 +158,7 @@ const secondarySections = [
 
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-sky-600 dark:text-sky-400">event: translation.delta</span>
+                  <span class="text-sky-600 dark:text-sky-400">event: live.translation.completed</span>
                   <span class="text-muted-foreground">zh-CN</span>
                 </div>
                 <p class="rounded-xl border border-border bg-foreground/[0.02] p-3 font-sans text-[13.5px] text-muted-foreground">
