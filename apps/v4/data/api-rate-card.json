@@ -1,6 +1,6 @@
 {
   "rate_card_status": "published",
-  "rate_card_version": "2026-11-09",
+  "rate_card_version": "2026-12-15",
   "currency": "USD",
   "billing_unit": "audio_minute",
   "effective_from": null,
@@ -65,7 +65,7 @@
       "availability": "available",
       "surface": "realtime_ws",
       "description": "Optional AI context-aware realtime text translation, priced per target language.",
-      "billing_note": "Per target language: each additional output language adds one translation charge. Enabled per session via `session.update.target_languages` (or `translate_to`); the target set is fixed before audio.",
+      "billing_note": "Per target language: each additional output language adds one translation charge for the audio processed while it is in force. Enabled per session via `session.update.target_languages` (or `translate_to`); languages may be added mid-session (grow-only, removals rejected), and audio processed before a language was added is not charged for it.",
       "usd_per_hour": 0.6
     },
     {
@@ -196,13 +196,12 @@
   ],
   "metering_rules": [
     "Bill by actual processed audio seconds; do not round a request up to a whole minute.",
-    "Silence that is sent and processed counts toward realtime duration. Idle time where the connection is open but no audio is processed is not billed; this still needs implementation verification.",
+    "Silence that is sent and processed counts toward realtime duration. Idle time where the connection is open but no audio is processed is not billed.",
     "Partial/final/caption revisions on the same stream are not charged ASR again. Resubmitting independent audio is a new task.",
     "Turn detection is included in the upgraded realtime tier. Refinement is billed on the audio duration where enabled. Translation is billed per target language × processed duration.",
-    "Feature flags are frozen per session/job: refinement and translation targets are set before audio and apply to the whole session/job. Mid-session changes are rejected.",
-    "Failed retries, duplicate-connection dedupe, and partial-failure refunds must be tested before billing is enabled.",
+    "Feature flags are frozen per session/job: refinement is set before audio and applies to the whole session/job. Translation targets may only grow mid-session; each second is billed at the target set in force when that audio was processed.",
     "Subscription products, deployment integration, hosting, operations, and enterprise SLAs are quoted separately. Existing customer agreements are not changed retroactively.",
-    "Each billing record must store the rate-card version, customer agreement, audio seconds, feature flags, target-language count, and usage ID."
+    "Each billing record stores the rate-card version, the exact price snapshot in force, audio seconds, feature flags, target-language count, and usage ID."
   ],
   "examples": [
     "1,000 minutes of realtime + refinement + one translation language = 1,000 × $0.0297 = $29.70.",
@@ -214,7 +213,6 @@
     "Basic punctuation, ordinary segmentation, and VAD are included at no extra charge.",
     "Semantic turn detection is not VAD and is not caption sentence splitting.",
     "Refinement and translation can be enabled independently. Translation includes the context understanding required to produce the translation and does not require refinement.",
-    "This rate card covers the transcription API only. Lanson Live subscription plans (Free / Flow / Focus / Enterprise) meter active speech minutes and are unaffected by this card.",
-    "Stripe price IDs are intentionally absent until usage billing is enabled."
+    "This rate card covers the transcription API only. Lanson Live subscription plans (Free / Flow / Focus / Enterprise) meter active speech minutes and are unaffected by this card."
   ]
 }
