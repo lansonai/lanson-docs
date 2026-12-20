@@ -1,6 +1,6 @@
 {
   "rate_card_status": "published",
-  "rate_card_version": "2026-12-15",
+  "rate_card_version": "2026-12-19",
   "currency": "USD",
   "billing_unit": "audio_minute",
   "effective_from": null,
@@ -41,42 +41,42 @@
     {
       "id": "context_aware_refinement_offline",
       "name": "Recorded Context-aware Refinement",
-      "usd_per_minute": 0.012,
+      "usd_per_minute": 0.0067,
       "availability": "available",
       "surface": "batch_jobs",
       "description": "Optional AI context correction, natural sentence breaks, semantic punctuation, and consistent proper nouns and terminology for recorded audio.",
       "billing_note": "Offline/batch correction runs when the correction backend is configured (`review` defaults on). The flag is fixed for the job.",
-      "usd_per_hour": 0.72
+      "usd_per_hour": 0.402
     },
     {
       "id": "context_aware_refinement_realtime",
       "name": "Realtime Context-aware Refinement",
-      "usd_per_minute": 0.012,
+      "usd_per_minute": 0.0117,
       "availability": "available",
       "surface": "realtime_ws",
       "description": "Optional AI context correction for realtime sessions.",
       "billing_note": "Pro profile only. The Lite profile is included in the base transcription price. Enabled per session via `session.update.refinement` before audio; the flag is fixed for the session.",
-      "usd_per_hour": 0.72
+      "usd_per_hour": 0.702
     },
     {
       "id": "context_aware_translation",
       "name": "Realtime Context-aware Translation",
-      "usd_per_minute": 0.01,
+      "usd_per_minute": 0.002,
       "availability": "available",
       "surface": "realtime_ws",
       "description": "Optional AI context-aware realtime text translation, priced per target language.",
       "billing_note": "Per target language: each additional output language adds one translation charge for the audio processed while it is in force. Enabled per session via `session.update.target_languages` (or `translate_to`); languages may be added mid-session (grow-only, removals rejected), and audio processed before a language was added is not charged for it.",
-      "usd_per_hour": 0.6
+      "usd_per_hour": 0.12
     },
     {
       "id": "context_aware_translation_offline",
       "name": "Recorded Context-aware Translation",
-      "usd_per_minute": 0.01,
+      "usd_per_minute": 0.002,
       "availability": "available",
       "surface": "batch_jobs",
       "description": "Optional AI context-aware translation for recorded audio, priced per target language.",
       "billing_note": "Per target language: each additional output language adds one translation charge. Enabled per job via `target_languages` (or `translate_to`); the target set is fixed at job creation.",
-      "usd_per_hour": 0.6
+      "usd_per_hour": 0.12
     }
   ],
   "refinement_profiles": {
@@ -110,8 +110,8 @@
         "offline_transcription",
         "context_aware_refinement_offline"
       ],
-      "usd_per_minute": 0.0163,
-      "usd_per_hour": 0.978,
+      "usd_per_minute": 0.011,
+      "usd_per_hour": 0.66,
       "availability": "available"
     },
     {
@@ -122,8 +122,8 @@
         "context_aware_refinement_offline",
         "context_aware_translation_offline"
       ],
-      "usd_per_minute": 0.0263,
-      "usd_per_hour": 1.578,
+      "usd_per_minute": 0.013,
+      "usd_per_hour": 0.78,
       "availability": "available"
     },
     {
@@ -153,8 +153,8 @@
         "realtime_transcription",
         "context_aware_refinement_realtime"
       ],
-      "usd_per_minute": 0.0197,
-      "usd_per_hour": 1.182,
+      "usd_per_minute": 0.0194,
+      "usd_per_hour": 1.164,
       "availability": "available"
     },
     {
@@ -164,8 +164,8 @@
         "realtime_transcription",
         "context_aware_translation"
       ],
-      "usd_per_minute": 0.0177,
-      "usd_per_hour": 1.062,
+      "usd_per_minute": 0.0097,
+      "usd_per_hour": 0.582,
       "availability": "available"
     },
     {
@@ -176,10 +176,10 @@
         "context_aware_refinement_realtime",
         "context_aware_translation"
       ],
-      "usd_per_minute": 0.0297,
-      "usd_per_hour": 1.782,
+      "usd_per_minute": 0.0214,
+      "usd_per_hour": 1.284,
       "availability": "available",
-      "example": "1,000 minutes = 1,000 × $0.0297 = $29.70"
+      "example": "1,000 minutes = 1,000 × $0.0214 = $21.40"
     },
     {
       "id": "realtime_turn_refinement_translation",
@@ -189,8 +189,8 @@
         "context_aware_refinement_realtime",
         "context_aware_translation"
       ],
-      "usd_per_minute": 0.032,
-      "usd_per_hour": 1.92,
+      "usd_per_minute": 0.0237,
+      "usd_per_hour": 1.422,
       "availability": "coming_soon"
     }
   ],
@@ -204,12 +204,13 @@
     "Each billing record stores the rate-card version, the exact price snapshot in force, audio seconds, feature flags, target-language count, and usage ID."
   ],
   "examples": [
-    "1,000 minutes of realtime + refinement + one translation language = 1,000 × $0.0297 = $29.70.",
-    "Quote from the exact per-minute rate. The ~$1.80/hour figure is display-only and is not a second billing rate."
+    "1,000 minutes of realtime + refinement + one translation language = 1,000 × $0.0214 = $21.40.",
+    "Quote from the exact per-minute rate. The ~$1.28/hour figure is display-only and is not a second billing rate."
   ],
   "notes": [
     "Base transcription tiers are mutually exclusive; choose exactly one.",
     "Realtime refinement has two profiles: `lite` (included in the base transcription price) and `pro` (billed as the realtime refinement add-on).",
+    "Refinement skips very short slices (fewer than 3 CJK characters or 3 Latin words) and returns the raw text; the slice is still used as context for the next utterance.",
     "Basic punctuation, ordinary segmentation, and VAD are included at no extra charge.",
     "Semantic turn detection is not VAD and is not caption sentence splitting.",
     "Refinement and translation can be enabled independently. Translation includes the context understanding required to produce the translation and does not require refinement.",

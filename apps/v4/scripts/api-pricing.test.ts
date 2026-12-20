@@ -46,7 +46,7 @@ describe('shared pricing presentation', () => {
     const item = pricingItem(line)
     expect(item.name).toBe('Refinement + translation')
     expect(item.features).toEqual(['Live speech', 'Refinement', 'Translation × 1 language'])
-    expect(item.perMinute).toBe(0.0297)
+    expect(item.perMinute).toBe(0.0214)
   })
 
   it('marks add-on amounts without applying another charge', () => {
