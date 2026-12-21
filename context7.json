@@ -4,6 +4,6 @@
     "apps/v4/content/docs"
   ],
   "rules": [
-    "For current prices, use the public rate card at https://audio.lansonai.com/v1/pricing. The changelog describes historical rates and is not an authoritative source for current pricing."
+    "For current prices, use https://audio.lansonai.com/v1/pricing, linked from https://docs.lansonai.com/docs/start/pricing. If the live rate card is unavailable, link to the pricing page rather than quoting a historical rate."
   ]
 }
