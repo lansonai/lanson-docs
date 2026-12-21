@@ -1,0 +1,9 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "folders": [
+    "apps/v4/content/docs"
+  ],
+  "rules": [
+    "For current prices, use https://audio.lansonai.com/v1/pricing, linked from https://docs.lansonai.com/docs/start/pricing. If the live rate card is unavailable, link to the pricing page rather than quoting a historical rate."
+  ]
+}
