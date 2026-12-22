@@ -4,6 +4,7 @@ import {
   IconArrowRight,
   IconArrowUpRight,
 } from '@tabler/icons-vue'
+import { HIDDEN_DOC_PAGES } from '@/lib/docs-sidebar'
 import { Badge } from '@/registry/new-york-v4/ui/badge'
 import { Button } from '@/registry/new-york-v4/ui/button'
 import TechnologyIcon from '~/components/brand/TechnologyIcon.vue'
@@ -20,6 +21,7 @@ if (!page.value) {
 
 const { data: neighbours } = await useAsyncData(`surround-${route.path}`, () => {
   return queryCollectionItemSurroundings('content', route.path)
+    .where('path', 'NOT IN', HIDDEN_DOC_PAGES)
 })
 
 useSeoMeta({

@@ -106,4 +106,23 @@ describe('documentation structure', () => {
         expect(routes.has(match[1]!), `${file}: ${match[1]}`).toBe(true)
     }
   })
+
+  it('prevents SEO regressions: surround excludes hidden redirects, /docs redirects cleanly, unique API reference title, and canonical www links', () => {
+    const slugPage = readFileSync(resolve(root, 'pages/docs/[...slug].vue'), 'utf8')
+    expect(slugPage).toContain('HIDDEN_DOC_PAGES')
+    expect(slugPage).toContain(`.where('path', 'NOT IN', HIDDEN_DOC_PAGES)`)
+
+    const config = readFileSync(resolve(root, 'nuxt.config.ts'), 'utf8')
+    expect(config).toMatch(/'\/docs': \{ redirect: \{ to: '\/docs\/ai-native-transcription', statusCode: 301 \} \}/)
+    expect(config).toContain(`exclude: ['/api/**', '/raw/**', '/docs']`)
+
+    const sitemapSource = readFileSync(resolve(root, 'server/api/__sitemap__/urls.ts'), 'utf8')
+    expect(sitemapSource).toContain('HIDDEN_DOC_PAGES')
+
+    const apiIndex = readFileSync(resolve(root, 'content/docs/6.api-reference/1.index.md'), 'utf8')
+    expect(apiIndex).toMatch(/^title: Lanson Live API Reference$/m)
+
+    const pricing = readFileSync(resolve(root, 'content/docs/1.start/6.pricing.md'), 'utf8')
+    expect(pricing).not.toContain('https://lansonai.com/')
+  })
 })

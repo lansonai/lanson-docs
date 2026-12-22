@@ -1,4 +1,5 @@
 import { queryCollection } from '@nuxt/content/server'
+import { HIDDEN_DOC_PAGES } from '@/lib/docs-sidebar'
 
 /**
  * Sitemap source for @nuxtjs/sitemap.
@@ -21,6 +22,9 @@ export default defineSitemapEventHandler(async (event) => {
       // at a stable URL but must not surface in the sitemap (and are also
       // covered by `robots.txt`). See content/docs/z.archive/README.
       if (page.path.startsWith('/docs/z.archive/'))
+        return false
+      // Redirected concept duplicates stay out of the sitemap.
+      if (HIDDEN_DOC_PAGES.includes(page.path))
         return false
       return true
     })

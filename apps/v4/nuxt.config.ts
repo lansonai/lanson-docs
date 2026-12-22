@@ -49,7 +49,7 @@ export default defineNuxtConfig({
     // the HTML sitemap. Docs pages live behind a dynamic `[...slug]` route, so
     // they are enumerated from the content collection via this source.
     sources: ['/api/__sitemap__/urls'],
-    exclude: ['/api/**', '/raw/**'],
+    exclude: ['/api/**', '/raw/**', '/docs'],
     autoLastmod: true,
   },
   schemaOrg: {
@@ -168,6 +168,8 @@ export default defineNuxtConfig({
     transpile: ['vee-validate', 'vue-sonner'],
   },
   routeRules: {
+    // Redirect bare /docs shell (empty title/H1) directly to the entry doc.
+    '/docs': { redirect: { to: '/docs/ai-native-transcription', statusCode: 301 } },
     // Keep bookmarked Start/SDK URLs working without separate introductory pages.
     '/docs/start': { redirect: { to: '/docs/start/quickstart', statusCode: 301 } },
     '/docs/start/sdks': { redirect: { to: '/docs/start/quickstart', statusCode: 301 } },

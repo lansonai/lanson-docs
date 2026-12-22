@@ -124,13 +124,13 @@ const secondarySections = [
         <div class="lg:col-span-5">
           <div class="glass-card overflow-hidden rounded-2xl shadow-2xl">
             <div class="flex items-center justify-between border-b border-border bg-foreground/[0.02] px-4 py-3">
-              <div class="flex items-center gap-2">
-                <span class="size-2.5 rounded-full bg-foreground/15" />
-                <span class="size-2.5 rounded-full bg-foreground/15" />
-                <span class="size-2.5 rounded-full bg-foreground/15" />
-                <span class="ml-2 break-all font-mono text-[11px] text-muted-foreground">wss://audio.lansonai.com/v1/audio/transcriptions/stream</span>
+              <div class="flex min-w-0 items-center gap-2">
+                <span class="size-2.5 shrink-0 rounded-full bg-foreground/15" />
+                <span class="size-2.5 shrink-0 rounded-full bg-foreground/15" />
+                <span class="size-2.5 shrink-0 rounded-full bg-foreground/15" />
+                <span class="ml-2 truncate font-mono text-[10.5px] text-muted-foreground" title="wss://audio.lansonai.com/v1/audio/transcriptions/stream">wss://audio.lansonai.com/v1/audio/transcriptions/stream</span>
               </div>
-              <span class="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
+              <span class="shrink-0 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
                 StableStream™
               </span>
             </div>
@@ -148,8 +148,8 @@ const secondarySections = [
 
             <div class="space-y-4 p-5 font-mono text-xs leading-relaxed">
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="break-all text-emerald-600 dark:text-emerald-400">event: conversation.item.input_audio_transcription.completed</span>
+                <div class="overflow-x-auto text-[10.5px]">
+                  <span class="whitespace-nowrap text-emerald-600 dark:text-emerald-400">event: conversation.item.input_audio_transcription.completed</span>
                 </div>
                 <p class="rounded-xl border border-border bg-foreground/[0.03] p-3 font-sans text-[14px] text-foreground">
                   "We need real-time speech context without layout jitter during live enterprise calls."
