@@ -125,4 +125,16 @@ describe('documentation structure', () => {
     const pricing = readFileSync(resolve(root, 'content/docs/1.start/6.pricing.md'), 'utf8')
     expect(pricing).not.toContain('https://lansonai.com/')
   })
+
+  it('uses Figtree as the default sans/heading font and loads it globally via @nuxt/fonts', () => {
+    const fontsCss = readFileSync(resolve(root, 'assets/css/fonts.css'), 'utf8')
+    expect(fontsCss).toContain('--font-sans: "Figtree"')
+    expect(fontsCss).toContain('--font-heading: "Figtree"')
+
+    const config = readFileSync(resolve(root, 'nuxt.config.ts'), 'utf8')
+    expect(config).toContain(`{ name: 'Figtree', weights: [400, 500, 600, 700], global: true }`)
+
+    const og = readFileSync(resolve(root, 'components/OgImage/Custom.takumi.vue'), 'utf8')
+    expect(og).toContain(`fontFamily: 'Figtree'`)
+  })
 })

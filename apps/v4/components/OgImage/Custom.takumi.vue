@@ -8,7 +8,7 @@ const props = defineProps({
 <template>
   <div
     class="flex h-full w-full bg-black text-white"
-    :style="{ fontFamily: 'Geist' }"
+    :style="{ fontFamily: 'Figtree' }"
   >
     <div class="flex border absolute border-stone-700 border-dashed inset-y-0 left-16 w-px" />
     <div class="flex border absolute border-stone-700 border-dashed inset-y-0 right-16 w-px" />

@@ -232,7 +232,7 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-        // Geist/Geist Mono are emitted eagerly by @nuxt/fonts (see `fonts.families`).
+        // Figtree/Geist Mono are emitted eagerly by @nuxt/fonts (see `fonts.families`).
         // Other fonts are resolved on demand via useFontLoader() + unifont, which
         // still hits Bunny at runtime — hence the preconnect.
         { rel: 'preconnect', href: 'https://fonts.bunny.net', crossorigin: '' },
@@ -246,10 +246,10 @@ export default defineNuxtConfig({
       styles: ['normal'],
     },
     // `global: true` emits the @font-face into nuxt-fonts-global.css, which is both
-    // how the docs get Geist without a render-blocking external stylesheet and how
+    // how the docs get Figtree without a render-blocking external stylesheet and how
     // nuxt-og-image discovers the family at build time.
     families: [
-      { name: 'Geist', weights: [400, 500, 600, 700], global: true },
+      { name: 'Figtree', weights: [400, 500, 600, 700], global: true },
       { name: 'Geist Mono', weights: [400, 500], global: true },
     ],
   },
