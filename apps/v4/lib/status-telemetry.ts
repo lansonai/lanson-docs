@@ -83,6 +83,29 @@ export function mapLaneToPublicStatus(status: LansonAudioLaneStatus | undefined)
 }
 
 /**
+ * Evaluate a single lane's current public status with low-traffic noise protection.
+ * Keeps active probe failures (`recent.count === 0` + upstream `down`) visible while
+ * preventing a single transient timeout in a low-traffic 15m window from flipping the
+ * entire status page to degraded.
+ */
+export function resolveEffectiveLaneStatus(lane: LansonAudioLaneHealth | undefined): PublicServiceStatus {
+  if (!lane)
+    return 'unknown'
+  const recent = lane.recent
+  if (recent && recent.count > 0) {
+    const serverErrors = recent.serverErrors ?? recent.errors
+    if (recent.success <= 0 && serverErrors >= 2)
+      return 'down'
+    if (serverErrors >= 3 && serverErrors / recent.count > 0.01)
+      return 'degraded'
+    if (recent.count < RECENT_LOW_TRAFFIC_FLOOR && serverErrors >= 2)
+      return 'degraded'
+    return 'operational'
+  }
+  return mapLaneToPublicStatus(lane.status)
+}
+
+/**
  * Combine multiple lane statuses representing sub-paths of one fault domain
  * (for example `offline` batch jobs + `segment` HTTP clips under Batch Processing).
  * A single degraded/down sub-path degrades the domain without marking healthy peers down.
@@ -188,7 +211,7 @@ export function evaluateGatewayStatus(
     const errorRate = recent.serverErrors / recent.requests
     if (errorRate >= 0.1 || (recent.serverErrors >= 5 && errorRate >= 0.05))
       return { status: 'down', recent, signalSource }
-    if (errorRate > 0.01 || recent.serverErrors >= 3)
+    if (recent.serverErrors >= 3 && errorRate > 0.01)
       return { status: 'degraded', recent, signalSource }
   }
   else if (recent.requests > 0 && recent.serverErrors >= 2) {
@@ -230,7 +253,7 @@ export function buildEvaluatedServices(
     ? 'checking'
     : !data || !realtimeLane
         ? 'unknown'
-        : mapLaneToPublicStatus(realtimeLane.status)
+        : resolveEffectiveLaneStatus(realtimeLane)
 
   const realtimeHighlights: BilingualText[] = []
   if (data && realtimeLane) {
@@ -272,7 +295,7 @@ export function buildEvaluatedServices(
     ? 'checking'
     : !data || !batchLaneList.length
         ? 'unknown'
-        : combineFaultDomainStatuses(batchLaneList.map(l => mapLaneToPublicStatus(l.status)))
+        : combineFaultDomainStatuses(batchLaneList.map(l => resolveEffectiveLaneStatus(l)))
 
   const batchHighlights: BilingualText[] = []
   if (data) {
@@ -380,7 +403,7 @@ export function buildEvaluatedServices(
         ? 'checking'
         : !data || !keyIssuanceLane
             ? 'unknown'
-            : mapLaneToPublicStatus(keyIssuanceLane.status),
+            : resolveEffectiveLaneStatus(keyIssuanceLane),
       signalSource: resolveSignalSource([keyIssuanceLane]),
       highlights: keyIssuanceLane?.p95Ms !== null && keyIssuanceLane?.p95Ms !== undefined
         ? [{ en: `Probe P95: ${Math.round(keyIssuanceLane.p95Ms)} ms`, zh: `探测延迟 P95: ${Math.round(keyIssuanceLane.p95Ms)} ms` }]
@@ -393,13 +416,13 @@ export function buildEvaluatedServices(
     ? 'checking'
     : !data || !languageLane
         ? 'unknown'
-        : mapLaneToPublicStatus(languageLane.status)
+        : resolveEffectiveLaneStatus(languageLane)
 
   const classificationStatus: PublicServiceStatus = loading
     ? 'checking'
     : !data || !classificationLane
         ? 'unknown'
-        : mapLaneToPublicStatus(classificationLane.status)
+        : resolveEffectiveLaneStatus(classificationLane)
 
   const additionalServices: EvaluatedService[] = [
     {

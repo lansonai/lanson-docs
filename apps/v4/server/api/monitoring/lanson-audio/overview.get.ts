@@ -89,9 +89,11 @@ function normalizeAxiomTimestamp(value: unknown): string | null {
 function laneStatus(count: number, success: number, serverErrors: number): LansonAudioLaneStatus {
   if (count <= 0)
     return 'idle'
-  if (success <= 0 && serverErrors > 0)
+  if (success <= 0 && serverErrors >= 2)
     return 'down'
-  if (serverErrors > 0 && serverErrors / count > 0.01)
+  if (serverErrors >= 3 && serverErrors / count > 0.01)
+    return 'degraded'
+  if (count < 5 && serverErrors >= 2)
     return 'degraded'
   return 'healthy'
 }

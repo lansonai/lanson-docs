@@ -26,9 +26,8 @@ import { siteConfig } from '@/lib/config'
         <NuxtLink to="/docs/api-reference" class="transition-colors hover:text-foreground">
           Reference
         </NuxtLink>
-        <NuxtLink to="/status" class="flex items-center gap-1.5 transition-colors hover:text-foreground">
-          <span class="size-1.5 rounded-full bg-emerald-400" />
-          <span>All systems operational</span>
+        <NuxtLink to="/status" class="transition-colors hover:text-foreground">
+          System status
         </NuxtLink>
       </div>
     </div>

@@ -160,4 +160,39 @@ describe('status telemetry consumer', () => {
     expect(classifyBar(1000, 10)).toBe('degraded')
     expect(classifyBar(1000, 50)).toBe('down')
   })
+
+  it('ignores single transient errors in low-traffic 15m lane windows while still surfacing real failures', () => {
+    const base = makeResponse()
+    const singleBlip = makeResponse({
+      lanes: base.lanes.map(l =>
+        l.id === 'segment'
+          ? { ...l, status: 'degraded' as const, recent: { count: 13, success: 12, errors: 1 } }
+          : l,
+      ),
+    })
+    const blipEval = buildEvaluatedServices(singleBlip, false)
+    expect(blipEval.coreServices.find(s => s.id === 'batch-processing')?.status).toBe('operational')
+    expect(evaluateOverallStatus(singleBlip, blipEval.coreServices, blipEval.additionalServices)).toBe('operational')
+
+    const sustained = makeResponse({
+      lanes: base.lanes.map(l =>
+        l.id === 'segment'
+          ? { ...l, status: 'degraded' as const, recent: { count: 13, success: 10, errors: 3 } }
+          : l,
+      ),
+    })
+    const sustainedEval = buildEvaluatedServices(sustained, false)
+    expect(sustainedEval.coreServices.find(s => s.id === 'batch-processing')?.status).toBe('degraded')
+    expect(evaluateOverallStatus(sustained, sustainedEval.coreServices, sustainedEval.additionalServices)).toBe('degraded')
+
+    const probeDown = makeResponse({
+      lanes: base.lanes.map(l =>
+        l.id === 'offline'
+          ? { ...l, status: 'down' as const, recent: { count: 0, success: 0, errors: 0 } }
+          : l,
+      ),
+    })
+    const probeEval = buildEvaluatedServices(probeDown, false)
+    expect(probeEval.coreServices.find(s => s.id === 'batch-processing')?.status).toBe('degraded')
+  })
 })
