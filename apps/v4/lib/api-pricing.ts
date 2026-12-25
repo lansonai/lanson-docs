@@ -2,16 +2,16 @@ import type { PricePeriod, PricingItem, RateCard, RateCardCombination, RateCardL
 
 // Labels are presentation only: source IDs, rates and availability are not rewritten.
 const labels: Record<string, string> = {
-  offline_transcription: 'Recorded speech',
+  offline_transcription: 'Base Transcription',
   realtime_transcription: 'Live speech',
   realtime_semantic_turn_detection: 'Live speech + turn detection',
-  context_aware_refinement_offline: 'Recorded speech refinement',
+  context_aware_refinement_offline: 'Continuous AI Refinement',
   context_aware_refinement_realtime: 'Live speech refinement',
   context_aware_translation: 'Live translation',
   context_aware_translation_offline: 'Recorded translation',
-  offline: 'Speech only',
-  offline_refinement: 'With refinement',
-  offline_refinement_translation: 'Refinement + translation',
+  offline: 'Base Transcription',
+  offline_refinement: 'Production-Ready Subtitles',
+  offline_refinement_translation: 'Production-Ready Bilingual Subtitles',
   realtime: 'Speech only',
   realtime_turn: 'With turn detection',
   realtime_refinement: 'With refinement',
