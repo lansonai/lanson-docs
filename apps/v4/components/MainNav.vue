@@ -14,7 +14,7 @@ function isActive(href: string): boolean {
   if (href === '/')
     return path.value === '/'
   if (href.startsWith('/docs/ai-native-transcription') || href.startsWith('/docs/start'))
-    return path.value.startsWith('/docs') && !path.value.startsWith('/docs/api-reference')
+    return path.value.startsWith('/docs') && !path.value.startsWith('/docs/api-reference') && !path.value.startsWith('/docs/mcp')
   return path.value === href || path.value.startsWith(`${href}/`)
 }
 </script>

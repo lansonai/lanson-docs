@@ -31,6 +31,7 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { kind: 'item', label: 'Quickstart', href: '/docs/start/quickstart' },
       { kind: 'item', label: 'Authentication', href: '/docs/start/authentication' },
       { kind: 'item', label: 'Choose an API', href: '/docs/start/choose-an-api' },
+      { kind: 'item', label: 'Lanson Live MCP', href: '/docs/mcp', new: true },
     ],
   },
   {

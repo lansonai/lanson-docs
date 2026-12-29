@@ -27,6 +27,10 @@ export const siteConfig = {
       label: 'Reference',
     },
     {
+      href: '/docs/mcp',
+      label: 'MCP',
+    },
+    {
       href: '/status',
       label: 'Status',
     },

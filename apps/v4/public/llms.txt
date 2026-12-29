@@ -1,11 +1,12 @@
 # Lanson Live API — Documentation for AI assistants
 
-Last updated: 2026-12-11
+Last updated: 2026-12-29
 
 > LansonAI is the Voice Context Layer for Live Speech. Lanson Live API is its
-> developer-facing speech capability. Each entry links to
-> the canonical page served by the docs site.
+> developer-facing speech capability. Each entry below links directly to its
+> clean Raw Markdown file (`text/markdown`) for reliable AI retrieval.
 >
+> Full single-file documentation: https://docs.lansonai.com/llms-full.txt
 > Base URL: https://docs.lansonai.com
 > Raw Markdown for any page: https://docs.lansonai.com/raw/docs/<path>.md
 > OpenAPI spec (Recorded API): https://audio.lansonai.com/openapi.json
@@ -35,95 +36,97 @@ Real-time speech. AI reasoning. Final text.
 - LiveFinal™ delivers one completed, speaker-faithful transcript event—resolving domain terms and phonetic ambiguities without paraphrasing.
 - Configurable segment buffers (2–4s, 5–10s, 12s+) let developers tune update cadence against intra-segment context.
 
-- [What is AI-native Transcription](/docs/ai-native-transcription): Real-time speech, AI reasoning, final text. What AI-native transcription is — full-conversation review before delivery.
-- [StableStream™](/docs/ai-native-transcription/stablestream): What StableStream™ is — stable, completed utterances instead of flickering drafts; scenario presets for segment duration.
-- [Context-aware Refinement](/docs/ai-native-transcription/context-aware-refinement): What context-aware refinement is — conversational context improving recognition while preserving speaker intent.
-- [Conversation Context](/docs/ai-native-transcription/conversation-context): What conversation context is — context carried across utterances instead of isolated audio fragments.
-- [LiveFinal™](/docs/ai-native-transcription/livefinal): What LiveFinal™ is — review before the final handoff, one completed result per utterance.
-- [AI-ready Transcripts](/docs/ai-native-transcription/ai-ready-transcripts): What AI-ready transcripts are — structured events designed for downstream AI agents and workflows.
+- [What is AI-native Transcription](https://docs.lansonai.com/raw/docs/ai-native-transcription.md): Real-time speech, AI reasoning, final text. What AI-native transcription is — full-conversation review before delivery.
+- [StableStream™](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): What StableStream™ is — stable, completed utterances instead of flickering drafts; scenario presets for segment duration.
+- [Context-aware Refinement](https://docs.lansonai.com/raw/docs/ai-native-transcription/context-aware-refinement.md): What context-aware refinement is — conversational context improving recognition while preserving speaker intent.
+- [Conversation Context](https://docs.lansonai.com/raw/docs/ai-native-transcription/conversation-context.md): What conversation context is — context carried across utterances instead of isolated audio fragments.
+- [LiveFinal™](https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md): What LiveFinal™ is — review before the final handoff, one completed result per utterance.
+- [AI-ready Transcripts](https://docs.lansonai.com/raw/docs/ai-native-transcription/ai-ready-transcripts.md): What AI-ready transcripts are — structured events designed for downstream AI agents and workflows.
 
 ## Get Started
 
-- [Get started with Lanson Live API](/docs/start/quickstart): API key → Realtime WebSocket → audio → completed text; Segment and Batch paths follow.
-- [Authentication](/docs/start/authentication): API Key, server-side usage, browser-side security (short-lived session token, HMAC), secret management.
-- [Choose an API](/docs/start/choose-an-api): Realtime, Segment, and Batch workflows of Lanson Live API; not model choices.
-- [Pricing](/docs/start/pricing): Lanson Live API audio-minute rates, optional refinement/translation, and prepaid credits; separate from App subscriptions. Live source: https://audio.lansonai.com/v1/pricing.
+- [Get started with Lanson Live API](https://docs.lansonai.com/raw/docs/start/quickstart.md): API key → Realtime WebSocket → audio → completed text; Segment and Batch paths follow.
+- [Authentication](https://docs.lansonai.com/raw/docs/start/authentication.md): API Key, server-side usage, browser-side security (short-lived session token, HMAC), secret management.
+- [Choose an API](https://docs.lansonai.com/raw/docs/start/choose-an-api.md): Realtime, Segment, and Batch workflows of Lanson Live API; not model choices.
+- [Lanson Live MCP](https://docs.lansonai.com/raw/docs/mcp.md): Focused hosted Streamable HTTP MCP server (`https://ctx.lansonai.com/live/mcp`, scope `live:read`) for ChatGPT, Claude, and Cursor — search/read Lanson Live transcripts, transcribe media, and open the Live workspace via OAuth PKCE.
+- [Pricing](https://docs.lansonai.com/raw/docs/start/pricing.md): Lanson Live API audio-minute rates, optional refinement/translation, and prepaid credits; separate from App subscriptions. Live source: https://audio.lansonai.com/v1/pricing.
 
 ## Realtime Voice Context
 
-- [Realtime Streaming](/docs/realtime): Lanson Live API Realtime inputs, completed text, optional correction/translation, and technology boundaries.
-- [Realtime Quickstart](/docs/realtime/quickstart): Python, Node.js, and browser connection examples; supply real PCM audio instead of placeholders.
-- [Connection Lifecycle](/docs/realtime/connection-lifecycle): Connect → configure → stream audio → receive events → close/reconnect; state machine, timeouts, idle/session limits.
-- [Audio Input](/docs/realtime/audio-input): PCM, sample rate, channels, chunk size, supported formats, chunk/latency tradeoffs.
-- [Transcript Lifecycle](/docs/realtime/transcript-lifecycle): VAD → recognition → optional refinement → one completed event per successful utterance. No partial or later-revision protocol on this endpoint.
-- [Realtime Translation](/docs/realtime/realtime-translation): Source/translation mapping, language config, language switching, latency behavior.
-- [Session Configuration](/docs/realtime/session-configuration): language and session-level options; config timing (connect vs runtime).
-- [Handling Interruptions & Silence](/docs/realtime/interruptions-silence): silence, pause, session continuation, VAD / end-of-speech behavior.
+- [Realtime Streaming](https://docs.lansonai.com/raw/docs/realtime.md): Lanson Live API Realtime inputs, completed text, optional correction/translation, and technology boundaries.
+- [Realtime Quickstart](https://docs.lansonai.com/raw/docs/realtime/quickstart.md): Python, Node.js, and browser connection examples; supply real PCM audio instead of placeholders.
+- [Connection Lifecycle](https://docs.lansonai.com/raw/docs/realtime/connection-lifecycle.md): Connect → configure → stream audio → receive events → close/reconnect; state machine, timeouts, idle/session limits.
+- [Audio Input](https://docs.lansonai.com/raw/docs/realtime/audio-input.md): PCM, sample rate, channels, chunk size, supported formats, chunk/latency tradeoffs.
+- [Transcript Lifecycle](https://docs.lansonai.com/raw/docs/realtime/transcript-lifecycle.md): VAD → recognition → optional refinement → one completed event per successful utterance. No partial or later-revision protocol on this endpoint.
+- [Realtime Translation](https://docs.lansonai.com/raw/docs/realtime/realtime-translation.md): Source/translation mapping, language config, language switching, latency behavior.
+- [Session Configuration](https://docs.lansonai.com/raw/docs/realtime/session-configuration.md): language and session-level options; config timing (connect vs runtime).
+- [Handling Interruptions & Silence](https://docs.lansonai.com/raw/docs/realtime/interruptions-silence.md): silence, pause, session continuation, VAD / end-of-speech behavior.
 
 ## Recorded Speech
 
-- [Recorded Audio](/docs/recorded): Recorded vs Realtime, when to use which, current capability boundary.
-- [Transcribe Audio](/docs/recorded/transcribe-audio): Upload file / URL → transcript; sync vs async (webhook / poll); file size / format limits.
-- [Timestamps & Speakers](/docs/recorded/timestamps-speakers): Segment timestamps, precision limits, and speaker-diarization availability.
-- [Subtitles](/docs/recorded/subtitles): SRT / VTT generation; segmentation rules; relation to timestamps.
-- [Translation](/docs/recorded/translation): File-level translation.
-- [Structured Results](/docs/recorded/structured-results): Current result envelope and limitations of summary, chapters, and action items.
+- [Recorded Audio](https://docs.lansonai.com/raw/docs/recorded.md): Recorded vs Realtime, when to use which, current capability boundary.
+- [Transcribe Audio](https://docs.lansonai.com/raw/docs/recorded/transcribe-audio.md): Upload file / URL → transcript; sync vs async (webhook / poll); file size / format limits.
+- [Timestamps & Speakers](https://docs.lansonai.com/raw/docs/recorded/timestamps-speakers.md): Segment timestamps, precision limits, and speaker-diarization availability.
+- [Subtitles](https://docs.lansonai.com/raw/docs/recorded/subtitles.md): SRT / VTT generation; segmentation rules; relation to timestamps.
+- [Translation](https://docs.lansonai.com/raw/docs/recorded/translation.md): File-level translation.
+- [Structured Results](https://docs.lansonai.com/raw/docs/recorded/structured-results.md): Current result envelope and limitations of summary, chapters, and action items.
 
 ## Concepts
 
-- [Voice Context Layer](/docs/concepts): What Voice Context is; vs raw STT output; why live speech needs a context layer.
-- [Stable vs. Partial Text](/docs/ai-native-transcription/stablestream): Why realtime speech text ≠ token stream; partial vs stable essence; don't self-manufacture jitter.
-- [StableStream™](/docs/ai-native-transcription/stablestream): Stable, readable output behavior and its public completed-event contract; not a selectable model or accuracy guarantee.
-- [Context-Aware Processing](/docs/ai-native-transcription/context-aware-refinement): How context affects correction / stabilization; behavior, no internal implementation leakage.
-- [Latency Model](/docs/concepts/latency): network / recognition / stabilization / translation latency; measurement and reduction.
-- [Live Translation](/docs/realtime/realtime-translation): language config, language switching, latency behavior.
-- [Trinity Engine](/docs/concepts/trinity-engine): Shared technology foundation — architecture / concept page.
-- [LiveFinal™](/docs/ai-native-transcription/livefinal): Progressive correction and segment finalization; exact public events, feature availability, and limits of the current endpoint.
+- [Voice Context Layer](https://docs.lansonai.com/raw/docs/concepts.md): What Voice Context is; vs raw STT output; why live speech needs a context layer.
+- [Stable vs. Partial Text](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): Why realtime speech text ≠ token stream; partial vs stable essence; don't self-manufacture jitter.
+- [StableStream™](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): Stable, readable output behavior and its public completed-event contract; not a selectable model or accuracy guarantee.
+- [Context-Aware Processing](https://docs.lansonai.com/raw/docs/ai-native-transcription/context-aware-refinement.md): How context affects correction / stabilization; behavior, no internal implementation leakage.
+- [Latency Model](https://docs.lansonai.com/raw/docs/concepts/latency.md): network / recognition / stabilization / translation latency; measurement and reduction.
+- [Live Translation](https://docs.lansonai.com/raw/docs/realtime/realtime-translation.md): language config, language switching, latency behavior.
+- [Trinity Engine](https://docs.lansonai.com/raw/docs/concepts.md): Shared technology foundation — architecture / concept page.
+- [LiveFinal™](https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md): Progressive correction and segment finalization; exact public events, feature availability, and limits of the current endpoint.
 
 ## Guides
 
-- [Browser Live Captions](/docs/guides): Browser live captions and other runnable recipes.
-- [Server-side Streaming](/docs/guides/server-side-streaming): Backend pushes audio stream; connection topology; auth / token management.
-- [Build a Stable Caption UI](/docs/guides/stable-caption-ui): Render completed segments, order by utterance index, and handle uncertainty without partial-text replacement logic.
-- [Build Live Translation](/docs/guides/live-translation): Bilingual / translated caption UI; side-by-side render; language-switch UI.
-- [Save a Transcript](/docs/guides/save-transcript): Persist delivered utterances and merge them; no session-wide final event is implied.
-- [Reconnect a Live Session](/docs/guides/reconnection): Network disconnect, retry, resume design; backoff strategy; session continuation boundaries.
-- [Client-VAD Segments](/docs/guides/client-vad-segments): Client-side VAD speech segment transcription.
+- [Browser Live Captions](https://docs.lansonai.com/raw/docs/guides.md): Browser live captions and other runnable recipes.
+- [Server-side Streaming](https://docs.lansonai.com/raw/docs/guides/server-side-streaming.md): Backend pushes audio stream; connection topology; auth / token management.
+- [Build a Stable Caption UI](https://docs.lansonai.com/raw/docs/guides/stable-caption-ui.md): Render completed segments, order by utterance index, and handle uncertainty without partial-text replacement logic.
+- [Build Live Translation](https://docs.lansonai.com/raw/docs/guides/live-translation.md): Bilingual / translated caption UI; side-by-side render; language-switch UI.
+- [Save a Transcript](https://docs.lansonai.com/raw/docs/guides/save-transcript.md): Persist delivered utterances and merge them; no session-wide final event is implied.
+- [Reconnect a Live Session](https://docs.lansonai.com/raw/docs/guides/reconnection.md): Network disconnect, retry, resume design; backoff strategy; session continuation boundaries.
+- [Client-VAD Segments](https://docs.lansonai.com/raw/docs/guides/client-vad-segments.md): Client-side VAD speech segment transcription.
 
 ## API Reference
 
-- [Lanson Live API](/docs/api-reference): Base URL, REST / WebSocket, versioning (`/v1/...`); per-endpoint template.
-- [Realtime API](/docs/api-reference/realtime-api): WebSocket endpoint; connection URL and query params; auth; message format (JSON).
-- [Client Messages](/docs/api-reference/client-messages): All client → Lanson messages; field schemas.
-- [Server Events](/docs/api-reference/server-events): Exact Lanson Live API event types, correction metadata, translation association, and ordering.
-- [Segment Transcription](/docs/api-reference/segment-transcription): `POST /v1/audio/transcriptions` — synchronous multipart client-VAD transcription.
-- [Batch Jobs](/docs/api-reference/batch-jobs): Async batch transcription jobs — enqueue and poll.
-- [Languages & Models](/docs/api-reference/languages): Lanson Live model brand (`lanson-live-1`), language behavior, and optional HTTP compatibility field; no model selection required.
-- [Language Detection](/docs/api-reference/language-detection): `POST /v1/audio/language-detection` — detect language of a short clip (≤20s) without transcription; use when the language is unknown.
-- [Errors](/docs/api-reference/errors): HTTP error codes; WebSocket error events; payload schema; common errors and triage.
-- [Rate Limits](/docs/api-reference/rate-limits): Concurrency, requests, session duration; per-plan limits; over-limit behavior.
-- [Admin API](/docs/api-reference/admin): Key provisioning, revocation, plan catalog (internal operators and dashboards only).
+- [Lanson Live API](https://docs.lansonai.com/raw/docs/api-reference.md): Base URL, REST / WebSocket, versioning (`/v1/...`); per-endpoint template.
+- [Realtime API](https://docs.lansonai.com/raw/docs/api-reference/realtime-api.md): WebSocket endpoint; connection URL and query params; auth; message format (JSON).
+- [Client Messages](https://docs.lansonai.com/raw/docs/api-reference/client-messages.md): All client → Lanson messages; field schemas.
+- [Server Events](https://docs.lansonai.com/raw/docs/api-reference/server-events.md): Exact Lanson Live API event types, correction metadata, translation association, and ordering.
+- [Segment Transcription](https://docs.lansonai.com/raw/docs/api-reference/segment-transcription.md): `POST /v1/audio/transcriptions` — synchronous multipart client-VAD transcription.
+- [Batch Jobs](https://docs.lansonai.com/raw/docs/api-reference/batch-jobs.md): Async batch transcription jobs — enqueue and poll.
+- [Languages & Models](https://docs.lansonai.com/raw/docs/api-reference/languages.md): Lanson Live model brand (`lanson-live-1`), language behavior, and optional HTTP compatibility field; no model selection required.
+- [Language Detection](https://docs.lansonai.com/raw/docs/api-reference/language-detection.md): `POST /v1/audio/language-detection` — detect language of a short clip (≤20s) without transcription; use when the language is unknown.
+- [Errors](https://docs.lansonai.com/raw/docs/api-reference/errors.md): HTTP error codes; WebSocket error events; payload schema; common errors and triage.
+- [Rate Limits](https://docs.lansonai.com/raw/docs/api-reference/rate-limits.md): Concurrency, requests, session duration; per-plan limits; over-limit behavior.
+- [Admin API](https://docs.lansonai.com/raw/docs/api-reference/admin.md): Key provisioning, revocation, plan catalog (internal operators and dashboards only).
 
 ## Production
 
-- [Production Checklist](/docs/production): Pre-production checks — auth / reconnect / rate-limit / monitoring / data-retention.
-- [Reconnection & Retries](/docs/production/reconnection-retries): WebSocket disconnect, 429, 5xx, backoff; recommended retry strategy and boundaries.
-- [Latency Best Practices](/docs/production/latency-best-practices): Audio chunks, connection reuse, region; end-to-end latency reduction.
-- [Security & Privacy](/docs/production/security-privacy): Data handling, API key security, retention policy.
-- [Data Retention](/docs/production/data-retention): Whether audio / transcript is stored; duration; how to delete.
-- [Changelog](/docs/production/changelog): API-breaking changes, new fields, deprecations; reverse-chronological.
+- [Production Checklist](https://docs.lansonai.com/raw/docs/production.md): Pre-production checks — auth / reconnect / rate-limit / monitoring / data-retention.
+- [Reconnection & Retries](https://docs.lansonai.com/raw/docs/production/reconnection-retries.md): WebSocket disconnect, 429, 5xx, backoff; recommended retry strategy and boundaries.
+- [Latency Best Practices](https://docs.lansonai.com/raw/docs/production/latency-best-practices.md): Audio chunks, connection reuse, region; end-to-end latency reduction.
+- [Security & Privacy](https://docs.lansonai.com/raw/docs/production/security-privacy.md): Data handling, API key security, retention policy.
+- [Data Retention](https://docs.lansonai.com/raw/docs/production/data-retention.md): Whether audio / transcript is stored; duration; how to delete.
+- [Changelog](https://docs.lansonai.com/raw/docs/production/changelog.md): API-breaking changes, new fields, deprecations; reverse-chronological.
 
 ## Operational endpoints
 
+- [Full documentation (single file)](https://docs.lansonai.com/llms-full.txt): Concatenated Markdown of all canonical documentation pages.
 - [OpenAPI spec](https://audio.lansonai.com/openapi.json): Machine-readable OpenAPI for the Recorded API.
 - [Rate card JSON](https://audio.lansonai.com/v1/pricing): Machine-readable per-minute pricing used by the developer wallet.
 - [Health](https://audio.lansonai.com/health): Liveness probe.
-- [Status](/status): Service status dashboard.
+- [Status](https://docs.lansonai.com/status): Service status dashboard.
 
 ## Notes for coding agents
 
-- The Realtime WebSocket API contract is defined in `/docs/api-reference/client-messages` and `/docs/api-reference/server-events`.
-- The transcript state machine contract is defined in `/docs/realtime/transcript-lifecycle` and `/docs/ai-native-transcription/stablestream`.
-- LiveFinal™ behavior and availability are described in `/docs/ai-native-transcription/livefinal`. `transcript.revision` is currently `0`; correction occurs before the single completed event when refinement is enabled. There is no separate public correction event or session-wide final event on the documented Realtime endpoint.
-- Raw Markdown for any page: `https://docs.lansonai.com/raw/docs/<path>.md` (e.g. `/raw/docs/start/quickstart.md`).
+- Prefer fetching `https://docs.lansonai.com/llms-full.txt` when you need the complete documentation in a single request, or fetch individual Markdown pages via `https://docs.lansonai.com/raw/docs/<path>.md`.
+- The Realtime WebSocket API contract is defined in `https://docs.lansonai.com/raw/docs/api-reference/client-messages.md` and `https://docs.lansonai.com/raw/docs/api-reference/server-events.md`.
+- The transcript state machine contract is defined in `https://docs.lansonai.com/raw/docs/realtime/transcript-lifecycle.md` and `https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md`.
+- LiveFinal™ behavior and availability are described in `https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md`. `transcript.revision` is currently `0`; correction occurs before the single completed event when refinement is enabled. There is no separate public correction event or session-wide final event on the documented Realtime endpoint.
 - The Recorded API OpenAPI spec at `https://audio.lansonai.com/openapi.json` is the schema-accurate source for recorded endpoints.
