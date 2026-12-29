@@ -74,7 +74,7 @@ const internalVisible = ref(true)
           “We need to fix the <span class="rounded bg-emerald-500/15 px-1 font-semibold text-emerald-600 dark:text-emerald-400">Lanson Live</span> API.”
         </div>
         <p class="text-xs text-muted-foreground">
-          Delivered once via LiveFinal™ with utterance sequence, transcript state, and review metadata.
+          Delivered once via LiveFinal with utterance sequence, transcript state, and review metadata.
         </p>
       </div>
     </div>

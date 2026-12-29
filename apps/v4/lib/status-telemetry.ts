@@ -248,7 +248,7 @@ export function buildEvaluatedServices(
 
   const windowMinutes = data?.meta?.statusWindowMinutes ?? 15
 
-  // 1. Realtime Streaming (StableStream™ / LiveFinal™)
+  // 1. Realtime Streaming (StableStream / LiveFinal)
   const realtimeStatus: PublicServiceStatus = loading
     ? 'checking'
     : !data || !realtimeLane
@@ -351,11 +351,11 @@ export function buildEvaluatedServices(
       id: 'realtime-streaming',
       tier: 'core',
       name: { en: 'Realtime Streaming', zh: 'Realtime Streaming' },
-      brandTag: 'StableStream™ · LiveFinal™',
+      brandTag: 'StableStream · LiveFinal',
       endpoint: 'WS /v1/audio/transcriptions/stream',
       description: {
-        en: 'WebSocket connectivity, StableStream™ live voice context, and LiveFinal™ delivery',
-        zh: 'WebSocket 实时建连、StableStream™ 稳定流式输出与 LiveFinal™ 交付',
+        en: 'WebSocket connectivity, StableStream live voice context, and LiveFinal delivery',
+        zh: 'WebSocket 实时建连、StableStream 稳定流式输出与 LiveFinal 交付',
       },
       status: realtimeStatus,
       signalSource: resolveSignalSource([realtimeLane]),

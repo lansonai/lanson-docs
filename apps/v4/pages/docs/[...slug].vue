@@ -48,7 +48,7 @@ useSeoMeta({
                 <div class="flex min-w-0 items-center gap-3">
                   <TechnologyIcon v-if="page.technology" :technology="page.technology" />
                   <h1 class="scroll-m-24 text-[length:var(--doc-text-h1)] font-semibold tracking-tight leading-tight">
-                    {{ page.title }}
+                    {{ page.title }}<sup v-if="page.technology" class="ml-[0.15em] align-super text-[0.55em] leading-none font-normal">TM</sup>
                   </h1>
                 </div>
                 <div class="docs-nav flex shrink-0 items-center gap-2">

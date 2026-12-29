@@ -27,10 +27,10 @@ describe('documentation structure', () => {
       .map(file => readFileSync(file, 'utf8').match(/^title: (.+)$/m)?.[1])
     expect(aiNativeTitles).toEqual([
       'What is AI-native Transcription',
-      'StableStream™',
+      'StableStream',
       'Context-aware Refinement',
       'Conversation Context',
-      'LiveFinal™',
+      'LiveFinal',
       'AI-ready Transcripts',
     ])
   })

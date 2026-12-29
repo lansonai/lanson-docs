@@ -28,7 +28,7 @@ export default defineNuxtConfig({
     url: 'https://docs.lansonai.com',
     name: 'LansonAI Docs',
     description:
-      'Developer documentation for Lanson Live API — LansonAI\'s Voice Context Layer for Live Speech, powered by Trinity Engine, StableStream™, and LiveFinal™.',
+      'Developer documentation for Lanson Live API — LansonAI\'s Voice Context Layer for Live Speech, powered by Trinity Engine, StableStream, and LiveFinal.',
     defaultLocale: 'en',
     indexable: true,
   },
@@ -210,7 +210,7 @@ export default defineNuxtConfig({
     },
   },
   nitro: {
-    preset: 'vercel',
+    preset: process.env.NITRO_PRESET || 'vercel',
     compressPublicAssets: true,
     prerender: {
       crawlLinks: true,

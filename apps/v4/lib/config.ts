@@ -3,7 +3,7 @@ export const siteConfig = {
   url: 'https://docs.lansonai.com',
   ogImage: 'https://docs.lansonai.com/og.jpg',
   description:
-    'Developer documentation for Lanson Live API — LansonAI\'s Voice Context Layer for Live Speech, powered by Trinity Engine, StableStream™, and LiveFinal™.',
+    'Developer documentation for Lanson Live API — LansonAI\'s Voice Context Layer for Live Speech, powered by Trinity Engine, StableStream, and LiveFinal.',
   links: {
     website: 'https://www.lansonai.com',
     twitter: 'https://x.com/zhenthinks',

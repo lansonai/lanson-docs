@@ -6,7 +6,7 @@ defineProps<{
 
 <template>
   <div class="not-prose glass-card-static my-6 rounded-2xl p-6">
-    <!-- 01. StableStream™ -->
+    <!-- 01. StableStream -->
     <div v-if="pillar === 'stablestream'" class="space-y-4">
       <div class="flex items-center justify-between">
         <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">01 · Foundation</span>
@@ -75,7 +75,7 @@ defineProps<{
       </div>
     </div>
 
-    <!-- 04. LiveFinal™ -->
+    <!-- 04. LiveFinal -->
     <div v-else-if="pillar === 'livefinal'" class="space-y-4">
       <div class="flex items-center justify-between">
         <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">04 · Finalization Boundary</span>
@@ -95,7 +95,7 @@ defineProps<{
           ↓
         </div>
         <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 p-3.5 text-foreground">
-          3. LiveFinal™ Event Handoff
+          3. LiveFinal Event Handoff
         </div>
       </div>
     </div>

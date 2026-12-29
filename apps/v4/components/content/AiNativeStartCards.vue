@@ -11,8 +11,8 @@ const startBuildingLinks = [
     href: '/docs/ai-native-transcription/context-aware-refinement',
   },
   {
-    title: 'StableStream™ and LiveFinal™',
-    description: 'What StableStream™ and LiveFinal™ are — stable segments and utterance finalization boundaries.',
+    title: 'StableStream and LiveFinal',
+    description: 'What StableStream and LiveFinal are — stable segments and utterance finalization boundaries.',
     href: '/docs/ai-native-transcription/stablestream',
   },
   {

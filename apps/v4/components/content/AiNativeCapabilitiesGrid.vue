@@ -2,7 +2,7 @@
 const capabilities = [
   {
     step: '01',
-    title: 'StableStream™',
+    title: 'StableStream',
     description: 'Delivers stable, completed utterances rather than a stream of continuously changing word-by-word guesses.',
     href: '/docs/ai-native-transcription/stablestream',
   },
@@ -20,8 +20,8 @@ const capabilities = [
   },
   {
     step: '04',
-    title: 'LiveFinal™ Handoff',
-    description: 'What the LiveFinal™ handoff is — review before the final handoff, one completed result per utterance.',
+    title: 'LiveFinal Handoff',
+    description: 'What the LiveFinal handoff is — review before the final handoff, one completed result per utterance.',
     href: '/docs/ai-native-transcription/livefinal',
   },
   {

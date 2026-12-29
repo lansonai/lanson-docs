@@ -50,7 +50,7 @@ const primarySections = [
 const secondarySections = [
   {
     title: 'Concepts',
-    description: 'How Trinity Engine, StableStream™, and LiveFinal™ turn live speech into usable context.',
+    description: 'How Trinity Engine, StableStream, and LiveFinal turn live speech into usable context.',
     href: '/docs/concepts',
     icon: IconBook,
   },
@@ -131,7 +131,7 @@ const secondarySections = [
                 <span class="ml-2 truncate font-mono text-[10.5px] text-muted-foreground" title="wss://audio.lansonai.com/v1/audio/transcriptions/stream">wss://audio.lansonai.com/v1/audio/transcriptions/stream</span>
               </div>
               <span class="shrink-0 rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
-                StableStream™
+                StableStream
               </span>
             </div>
 

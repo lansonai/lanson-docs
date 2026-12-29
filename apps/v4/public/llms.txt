@@ -13,7 +13,7 @@ Last updated: 2026-12-29
 >
 > Design principle: Human-readable + Agent-readable + Schema-accurate.
 > Pages are organized by "what a developer wants to build", not by internal
-> technology names. Technology concepts (Trinity Engine, StableStream™, LiveFinal™) are
+> technology names. Technology concepts (Trinity Engine, StableStream, LiveFinal) are
 > explained only after a developer has chosen a capability.
 
 ## Brand and technology
@@ -21,8 +21,8 @@ Last updated: 2026-12-29
 - LansonAI: company and platform — Voice Context Layer for Live Speech.
 - Lanson Live: speech model brand; model name `lanson-live-1`. Lanson Live API exposes the capability to developers, without a model-selection step.
 - Trinity Engine: core engine for multi-model orchestration, speech processing, and context coordination. Not a selectable model.
-- StableStream™: core technology for continuous, stable, readable live text. Not an event type.
-- LiveFinal™: progressive correction and segment-finalization mechanism. The public Realtime endpoint currently delivers a single completed result per successfully processed utterance, with optional refinement applied before delivery.
+- StableStream: core technology for continuous, stable, readable live text. Not an event type.
+- LiveFinal: progressive correction and segment-finalization mechanism. The public Realtime endpoint currently delivers a single completed result per successfully processed utterance, with optional refinement applied before delivery.
 - Lanson Live App: end-user live speech product; distinct from Lanson Live API. Other product lines include Lanson Flow, Lanson Reception, and Lanson Podcast.
 - HTTP `model` is an optional compatibility field; omit it in new examples. If a client requires a name, use `lanson-live-1`. Existing request values need not change. Do not expose provider/worker names as public model brands.
 - Preserve endpoint URLs, request field names, and event identifiers exactly as documented. Do not fabricate partial/revision/final event types or treat manual flush as an implemented finalization command.
@@ -32,15 +32,15 @@ Last updated: 2026-12-29
 Real-time speech. AI reasoning. Final text.
 
 - Dual-model live loop: Acoustic speech recognition (ASR) is only the first signal. Before any utterance is delivered, a separate reasoning model (LLM) with full conversation context reviews every word in real time.
-- StableStream™ holds speech inside a bounded segment window rather than emitting flickering provisional drafts, giving the reasoning layer time and context to verify each utterance.
-- LiveFinal™ delivers one completed, speaker-faithful transcript event—resolving domain terms and phonetic ambiguities without paraphrasing.
+- StableStream holds speech inside a bounded segment window rather than emitting flickering provisional drafts, giving the reasoning layer time and context to verify each utterance.
+- LiveFinal delivers one completed, speaker-faithful transcript event—resolving domain terms and phonetic ambiguities without paraphrasing.
 - Configurable segment buffers (2–4s, 5–10s, 12s+) let developers tune update cadence against intra-segment context.
 
 - [What is AI-native Transcription](https://docs.lansonai.com/raw/docs/ai-native-transcription.md): Real-time speech, AI reasoning, final text. What AI-native transcription is — full-conversation review before delivery.
-- [StableStream™](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): What StableStream™ is — stable, completed utterances instead of flickering drafts; scenario presets for segment duration.
+- [StableStream](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): What StableStream is — stable, completed utterances instead of flickering drafts; scenario presets for segment duration.
 - [Context-aware Refinement](https://docs.lansonai.com/raw/docs/ai-native-transcription/context-aware-refinement.md): What context-aware refinement is — conversational context improving recognition while preserving speaker intent.
 - [Conversation Context](https://docs.lansonai.com/raw/docs/ai-native-transcription/conversation-context.md): What conversation context is — context carried across utterances instead of isolated audio fragments.
-- [LiveFinal™](https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md): What LiveFinal™ is — review before the final handoff, one completed result per utterance.
+- [LiveFinal](https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md): What LiveFinal is — review before the final handoff, one completed result per utterance.
 - [AI-ready Transcripts](https://docs.lansonai.com/raw/docs/ai-native-transcription/ai-ready-transcripts.md): What AI-ready transcripts are — structured events designed for downstream AI agents and workflows.
 
 ## Get Started
@@ -75,12 +75,12 @@ Real-time speech. AI reasoning. Final text.
 
 - [Voice Context Layer](https://docs.lansonai.com/raw/docs/concepts.md): What Voice Context is; vs raw STT output; why live speech needs a context layer.
 - [Stable vs. Partial Text](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): Why realtime speech text ≠ token stream; partial vs stable essence; don't self-manufacture jitter.
-- [StableStream™](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): Stable, readable output behavior and its public completed-event contract; not a selectable model or accuracy guarantee.
+- [StableStream](https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md): Stable, readable output behavior and its public completed-event contract; not a selectable model or accuracy guarantee.
 - [Context-Aware Processing](https://docs.lansonai.com/raw/docs/ai-native-transcription/context-aware-refinement.md): How context affects correction / stabilization; behavior, no internal implementation leakage.
 - [Latency Model](https://docs.lansonai.com/raw/docs/concepts/latency.md): network / recognition / stabilization / translation latency; measurement and reduction.
 - [Live Translation](https://docs.lansonai.com/raw/docs/realtime/realtime-translation.md): language config, language switching, latency behavior.
 - [Trinity Engine](https://docs.lansonai.com/raw/docs/concepts.md): Shared technology foundation — architecture / concept page.
-- [LiveFinal™](https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md): Progressive correction and segment finalization; exact public events, feature availability, and limits of the current endpoint.
+- [LiveFinal](https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md): Progressive correction and segment finalization; exact public events, feature availability, and limits of the current endpoint.
 
 ## Guides
 
@@ -128,5 +128,5 @@ Real-time speech. AI reasoning. Final text.
 - Prefer fetching `https://docs.lansonai.com/llms-full.txt` when you need the complete documentation in a single request, or fetch individual Markdown pages via `https://docs.lansonai.com/raw/docs/<path>.md`.
 - The Realtime WebSocket API contract is defined in `https://docs.lansonai.com/raw/docs/api-reference/client-messages.md` and `https://docs.lansonai.com/raw/docs/api-reference/server-events.md`.
 - The transcript state machine contract is defined in `https://docs.lansonai.com/raw/docs/realtime/transcript-lifecycle.md` and `https://docs.lansonai.com/raw/docs/ai-native-transcription/stablestream.md`.
-- LiveFinal™ behavior and availability are described in `https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md`. `transcript.revision` is currently `0`; correction occurs before the single completed event when refinement is enabled. There is no separate public correction event or session-wide final event on the documented Realtime endpoint.
+- LiveFinal behavior and availability are described in `https://docs.lansonai.com/raw/docs/ai-native-transcription/livefinal.md`. `transcript.revision` is currently `0`; correction occurs before the single completed event when refinement is enabled. There is no separate public correction event or session-wide final event on the documented Realtime endpoint.
 - The Recorded API OpenAPI spec at `https://audio.lansonai.com/openapi.json` is the schema-accurate source for recorded endpoints.

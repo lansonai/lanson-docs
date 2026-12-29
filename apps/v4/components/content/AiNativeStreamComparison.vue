@@ -5,7 +5,7 @@ const draftBadge = ref('Unstable Revisions')
 const draftStage = ref<'initial' | 'step1' | 'step2' | 'step3' | 'final'>('initial')
 const draftLog = ref('4 interim rewrites exposed to UI / downstream agent')
 
-const stableBadge = ref('LiveFinal™ Ready')
+const stableBadge = ref('LiveFinal Ready')
 const stableStage = ref<'initial' | 'reviewing' | 'delivered'>('initial')
 const stableLog = ref('1 completed, reasoning-reviewed utterance delivered')
 
@@ -44,7 +44,7 @@ function runStreamSimulation() {
     draftLog.value = 'event #4 (final) — requires post-patch if corrected'
     draftBadge.value = 'Unstable Revisions'
 
-    stableBadge.value = 'LiveFinal™ Ready'
+    stableBadge.value = 'LiveFinal Ready'
     stableStage.value = 'delivered'
     stableLog.value = 'event #1 (completed) — reasoning-reviewed before handoff'
   }, 2200))
@@ -117,10 +117,10 @@ onBeforeUnmount(() => {
         </p>
       </div>
 
-      <!-- Right: Lanson Live StableStream™ -->
+      <!-- Right: Lanson Live StableStream -->
       <div class="space-y-4 bg-emerald-500/[0.02] p-6">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Lanson Live (StableStream™)</span>
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Lanson Live (StableStream)</span>
           <span class="rounded border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">
             {{ stableBadge }}
           </span>
