@@ -45,3 +45,5 @@ vite.config.ts.timestamp*
 # 构建与部署缓存
 *.tsbuildinfo
 .wrangler/
+.cf-build
+.env.production

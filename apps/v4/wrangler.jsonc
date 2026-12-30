@@ -1,0 +1,19 @@
+{
+  "name": "lanson-docs-center",
+  "main": ".cf-build/entry.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./.output/public",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "html_handling": "drop-trailing-slash"
+  },
+  "observability": { "enabled": true },
+  // 环境变量全部由 scripts/deploy-cf.mjs 烘焙，不使用 wrangler vars / CF secrets。
+  "routes": [
+    { "pattern": "docs.lansonai.com", "custom_domain": true },
+    { "pattern": "docs.lanson.ai", "custom_domain": true }
+  ]
+}
