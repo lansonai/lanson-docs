@@ -68,10 +68,35 @@ export default {
   },
 };
 `
-fs.writeFileSync(path.join(OUT_DIR, 'entry.mjs'), entryCode, 'utf8')
+fs.writeFileSync(path.join(OUT_DIR, 'entry.mjs'), entryCode, { encoding: 'utf8', mode: 0o600 })
 console.log(`[deploy-cf] baked ${Object.keys(baked).length} keys -> .cf-build/entry.mjs`)
+
+function runWrangler(args, cwd) {
+  const localBin = path.join(cwd, 'node_modules', '.bin', 'wrangler')
+  const rootBin = path.join(cwd, '..', '..', 'node_modules', '.bin', 'wrangler')
+  const bin = fs.existsSync(localBin) ? localBin : fs.existsSync(rootBin) ? rootBin : null
+  const candidates = bin
+    ? [[bin, args]]
+    : [['wrangler', args], ['pnpm', ['exec', 'wrangler', ...args]], ['npx', ['--yes', 'wrangler', ...args]]]
+  for (const [cmd, cmdArgs] of candidates) {
+    const res = spawnSync(cmd, cmdArgs, { cwd, stdio: 'inherit' })
+    if (res.error && res.error.code === 'ENOENT')
+      continue
+    if (res.error)
+      throw res.error
+    return res.status ?? 1
+  }
+  console.error('[deploy-cf] wrangler not found (tried local node_modules, PATH, pnpm, npx)')
+  return 1
+}
 
 fs.rmSync(path.join(APP_ROOT, '.wrangler', 'deploy'), { recursive: true, force: true })
 const wranglerArgs = ['deploy', ...process.argv.slice(2).filter(a => a !== '--skip-build')]
-const r = spawnSync('wrangler', wranglerArgs, { cwd: APP_ROOT, stdio: 'inherit' })
-process.exit(r.status ?? 1)
+let exitCode = 1
+try {
+  exitCode = runWrangler(wranglerArgs, APP_ROOT)
+}
+finally {
+  fs.rmSync(OUT_DIR, { recursive: true, force: true })
+}
+process.exit(exitCode)
